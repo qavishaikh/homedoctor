@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOME DOCTOR - AI Telemedicine</title>
+  <style>
+    /* ===== RESPONSIVE NAVBAR ===== */
+/* ===== MENU BUTTON ===== */
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+  color:#007b83;
+  position:fixed;
+  top:18px;
+  right:20px;
+  z-index:9999;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  width:100%;
+  background:#fff;
+  padding:1rem 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:1.4rem;
+  font-weight:700;
+  color:#007b83;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:2rem;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#007b83;
+  font-weight:500;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width:900px){
+
+  nav{
+    display:none;        /* 🔥 navbar hidden */
+    flex-direction:column;
+    align-items:flex-start;
+    gap:1rem;
+  }
+
+  nav.active{
+    display:flex;        /* 🔥 navbar show */
+  }
+
+  .nav-links{
+    flex-direction:column;
+    width:100%;
+  }
+
+  .menu-toggle{
+    display:block;      /* 🔥 menu icon visible */
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #222;
+    }
+
+    /* ===== NAVBAR ===== */
+
+
+    /* ===== HOME SECTION ===== */
+    .home {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 8%;
+      background: linear-gradient(to right, #e8fefe, #ffffff);
+      gap: 3rem;
+    }
+
+    .home-left img {
+      width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 128, 128, 0.2);
+    }
+
+    .home-right {
+      max-width: 600px;
+    }
+
+    .home-right h1 {
+      font-size: 2.2rem;
+      color: #007b83;
+      margin-bottom: 1rem;
+    }
+
+    .home-right p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .home {
+        flex-direction: column;
+        text-align: center;
+      }
+      .home-left img {
+        width: 200px;
+      }
+    }
+  /* ===== OBJECTIVES SECTION ===== */
+  .objectives {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    padding: 4rem 8%;
+    background: linear-gradient(to right, #ffffff, #e8fefe);
+  }
+
+  .objectives-left img {
+    width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 128, 128, 0.2);
+  }
+
+  .objectives-right {
+    max-width: 600px;
+  }
+
+  .objectives-right h2 {
+    color: #007b83;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .objectives-right ul {
+    list-style: none;
+  }
+
+  .objectives-right li {
+    background: #e8fefe;
+    padding: 1rem 1.5rem;
+    margin: 0.6rem 0;
+    border-left: 5px solid #00a8a8;
+    border-radius: 8px;
+    color: #333;
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 900px) {
+    .objectives {
+      flex-direction: column;
+      text-align: center;
+    }
+    .objectives-left img {
+      width: 250px;
+    }
+    .objectives-right ul {
+      text-align: left;
+    }
+  }
+
+    /* ===== FEATURES SECTION ===== */
+  .features {
+    background: #ffffff;
+    padding: 4rem 8%;
+    text-align: center;
+  }
+
+  .features h2 {
+    color: #007b83;
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+  }
+
+  .feature-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background: #e8fefe;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 128, 128, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 20px rgba(0, 128, 128, 0.2);
+  }
+
+  .feature-card img {
+    width: 70px;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h3 {
+    color: #007b83;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .feature-card p {
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ===== DOCTORS SECTION ===== */
+  .doctors {
+    background: linear-gradient(to right, #ffffff, #e8fefe);
+    padding: 4rem 8%;
+    text-align: center;
+  }
+
+  .doctors h2 {
+    color: #007b83;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .doctor-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+  }
+
+  .doctor-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 1rem;
+    box-shadow: 0 4px 15px rgba(0, 128, 128, 0.1);
+    transition: 0.3s ease;
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 20px rgba(0, 128, 128, 0.2);
+  }
+
+  .doctor-card img {
+    width: 90px;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background-color: #e8fefe;
+    padding: 10px;
+  }
+
+  .doctor-card h3 {
+    color: #007b83;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .doctor-card p {
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .doctor-card span {
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  /* ===== VIDEO CONSULTATION SECTION ===== */
+.video-consult {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 5rem 8%;
+  background: linear-gradient(to right, #f0fafa, #ffffff);
+  flex-wrap: wrap;
+}
+
+.consult-content {
+  flex: 1 1 45%;
+}
+
+.consult-content h2 {
+  color: #007b83;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.consult-content p {
+  color: #333;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.consult-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.consult-content ul li {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  color: #007b83;
+  display: flex;
+  align-items: center;
+}
+
+.consult-video {
+  flex: 1 1 45%;
+  display: flex;
+  justify-content: center;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 128, 128, 0.2);
+  border: 4px solid #007b83;
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.doctor-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doctor-overlay img {
+  width: 30px;
+  border-radius: 50%;
+  background-color: #e8fefe;
+  padding: 5px;
+}
+
+.doctor-overlay span {
+  color: #007b83;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .video-consult {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .consult-content, .consult-video {
+    flex: 1 1 100%;
+  }
+
+  .consult-content ul li {
+    justify-content: center;
+  }
+}
+
+/* ===== AI CHATBOT SECTION ===== */
+.ai-chatbot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 5rem 8%;
+  background: linear-gradient(to right, #eaf9fa, #ffffff);
+  flex-wrap: wrap;
+}
+
+.chat-content {
+  flex: 1 1 45%;
+}
+
+.chat-content h2 {
+  color: #007b83;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.chat-content p {
+  color: #333;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.chat-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.chat-content ul li {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  color: #007b83;
+  display: flex;
+  align-items: center;
+}
+
+.chat-video {
+  flex: 1 1 45%;
+  display: flex;
+  justify-content: center;
+}
+
+.chat-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 128, 128, 0.2);
+  border: 4px solid #007b83;
+  background: #fff;
+}
+
+.chat-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+}
+
+.chat-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.95rem;
+  animation: chatFlow 6s infinite linear;
+}
+
+.bot-msg, .user-msg {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 15px;
+  color: #fff;
+  line-height: 1.4;
+  animation: fadeIn 1s ease;
+}
+
+.bot-msg {
+  background: #00a8a8;
+  align-self: flex-start;
+}
+
+.user-msg {
+  background: #007b83;
+  align-self: flex-end;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chatFlow {
+  0%, 100% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .ai-chatbot {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .chat-content, .chat-video {
+    flex: 1 1 100%;
+  }
+
+  .chat-content ul li {
+    justify-content: center;
+  }
+}
+
+/* ===== VISION & MISSION SECTION ===== */
+.vision-mission {
+  padding: 5rem 8%;
+  background: linear-gradient(to right, #ffffff, #eaf9fa);
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* Vision Section */
+.vision, .mission {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.vision-content, .mission-content {
+  flex: 1 1 50%;
+}
+
+.vision-content h2, .mission-content h2 {
+  color: #007b83;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.vision-content p, .mission-content p {
+  color: #333;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+.vision-img, .mission-img {
+  flex: 1 1 40%;
+  display: flex;
+  justify-content: center;
+}
+
+.vision-img img, .mission-img img {
+  width: 280px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 128, 128, 0.2);
+  background: #fff;
+  padding: 15px;
+}
+
+/* Alternate Layout for Mission */
+.mission {
+  flex-direction: row-reverse;
+  background: linear-gradient(to right, #eaf9fa, #ffffff);
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 128, 128, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .vision, .mission {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .vision-img img, .mission-img img {
+    width: 220px;
+  }
+}
+/* ===== CONTACT & FOOTER SECTION ===== */
+.contact-footer {
+  background: linear-gradient(to right, #007b83, #00a8a8);
+  color: #fff;
+  padding: 4rem 8% 2rem;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+/* Contact Info */
+.contact-info {
+  flex: 1 1 40%;
+}
+
+.contact-info h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.contact-info p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.contact-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-info ul li {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+/* Contact Form */
+.contact-form {
+  flex: 1 1 45%;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 15px;
+  color: #007b83;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+.contact-form h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: #007b83;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
+  border: 2px solid #00a8a8;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #007b83;
+  box-shadow: 0 0 8px rgba(0, 128, 128, 0.3);
+}
+
+.contact-form button {
+  background: #007b83;
+  color: #fff;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #00a8a8;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.footer-bottom strong {
+  color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-form {
+    width: 100%;
+  }
+
+  .contact-info, .contact-form {
+    text-align: center;
+  }
+}
+
+/* ===== ONLINE PHARMACY SECTION ===== */
+.pharmacy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 5rem 8%;
+  background: linear-gradient(to right, #ffffff, #eaf9fa);
+  flex-wrap: wrap;
+}
+
+.pharmacy-content {
+  flex: 1 1 50%;
+}
+
+.pharmacy-content h2 {
+  color: #007b83;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.pharmacy-content p {
+  color: #333;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+.pharmacy-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.pharmacy-content ul li {
+  background: #e8fefe;
+  padding: 0.8rem 1.2rem;
+  margin-bottom: 0.6rem;
+  border-left: 5px solid #00a8a8;
+  border-radius: 8px;
+  color: #333;
+  font-size: 1rem;
+}
+
+.order-btn {
+  margin-top: 1rem;
+  background: #007b83;
+  color: #fff;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.order-btn:hover {
+  background: #00a8a8;
+}
+
+/* Pharmacy Image */
+.pharmacy-image {
+  flex: 1 1 40%;
+  display: flex;
+  justify-content: center;
+}
+
+.pharmacy-image img {
+  width: 330px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0, 128, 128, 0.2);
+  padding: 15px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .pharmacy {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pharmacy-image img {
+    width: 250px;
+  }
+
+  .pharmacy-content ul li {
+    text-align: left;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+<!-- NAVBAR -->
+ <!-- MENU BUTTON (NAV SE BAHAR) -->
+<div class="menu-toggle" onclick="toggleNav()">☰</div>
+
+<nav id="mainNav">
+  <div class="logo">AI Tele-Medicine & Healthcare Solution</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#objectives">Objectives</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+
+  <!-- ===== HOME SECTION ===== -->
+  <section class="home" id="home" >
+    <div class="home-left">
+      <img src="logo.png" alt="AI Doctor Logo" />
+    </div>
+
+    <div class="home-right">
+      <h1>AI Telemedicine & Healthcare Solution</h1>
+      <p>
+        <span style="color:#007b83; font-weight:600;">Artificial Intelligence</span> 
+        and healthcare innovation to make medical consultation accessible anytime, anywhere.
+        It enables users to chat with an AI-powered medical assistant, consult doctors online,
+        buy medicines, and even book video appointments — all in one secure ecosystem.
+      </p>
+    </div>
+  </section>
+    <!-- ===== OBJECTIVES SECTION ===== -->
+   <!-- ===== OBJECTIVES SECTION ===== -->
+  <section class="objectives" id="objectives">
+    
+
+    <div class="objectives-right">
+      <h2> Our Objectives</h2>
+      <ul>
+        <li>Provide 24/7 AI-based medical assistance to patients anytime, anywhere.</li>
+        <li>Bridge the gap between doctors and patients through online consultations.</li>
+        <li>Enable users to purchase medicines safely from verified pharmacies.</li>
+        <li>Use Artificial Intelligence for early symptom detection and health guidance.</li>
+        <li>Promote digital healthcare accessibility across Pakistan’s remote areas.</li>
+      </ul>
+    </div>
+    <div class="objectives-left">
+      <img src="https://cdn-icons-png.flaticon.com/512/4312/4312330.png" alt="Healthcare AI" />
+    </div>
+  </section>
+
+  <!-- ===== VISION & MISSION SECTION ===== -->
+<section class="vision-mission">
+  <div class="vision">
+    <div class="vision-content">
+      <h2>🌍 Our Vision</h2>
+      <p>
+        To revolutionize healthcare in Pakistan by using Artificial Intelligence
+        and Telemedicine to make medical services accessible, affordable, and
+        available to everyone — anytime, anywhere.
+      </p>
+    </div>
+    <div class="vision-img">
+      <img src="https://etedge-insights.com/wp-content/uploads/2025/05/resizecom_20250519_1748_Futuristic-AI-Clinic_simple_compose_01jvm7k149e22btmnjrhw7v423.png" alt="Vision Icon" />
+    </div>
+  </div>
+
+  <div class="mission">
+    <div class="mission-img">
+      <img src="https://thumbs.dreamstime.com/b/doctor-teamwork-hands-together-meeting-motivation-unity-healthcare-mission-together-hospital-closeup-287972014.jpg" alt="Mission Icon" />
+    </div>
+    <div class="mission-content">
+      <h2>🎯 Our Mission</h2>
+      <p>
+        To empower patients with AI-driven medical guidance, ensure reliable
+        doctor consultations online, and create a unified digital healthcare
+        ecosystem that improves lives through technology and innovation.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="features" id="features">
+    <h2>Main Features</h2>
+
+    <div class="feature-container">
+
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="AI Chatbot" />
+        <h3>AI Medical Chatbot</h3>
+        <p>
+          Our intelligent chatbot uses advanced NLP algorithms to understand symptoms, 
+          provide instant health guidance, and suggest possible remedies 24/7.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png" alt="Doctor Consultation" />
+        <h3>Online Doctor Consultation</h3>
+        <p>
+          Patients can book appointments, chat, or connect via video call with certified doctors 
+          for real-time consultation and prescription advice.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4345/4345686.png" alt="Medicine Delivery" />
+        <h3>Online Medicine Ordering</h3>
+        <p>
+          Order prescribed medicines online from verified pharmacies 
+          and get them delivered directly to your doorstep quickly and safely.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4206/4206575.png" alt="AI Wrapper" />
+        <h3>AI Wrapper Integration</h3>
+        <p>
+          A custom AI wrapper connects multiple AI models — chatbot, image, and speech — 
+          ensuring smooth interaction between patients and healthcare modules.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2974/2974398.png" alt="Security" />
+        <h3>Secure & Private System</h3>
+        <p>
+          All patient data is encrypted and stored securely using Firebase 
+          and secure authentication protocols ensuring privacy and trust.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/10128/10128063.png" alt="Scalability" />
+        <h3>Scalable & Cloud Ready</h3>
+        <p>
+          The system is fully containerized and cloud-ready, 
+          supporting large-scale healthcare integration and future expansion.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+    <!-- ===== DOCTORS SECTION ===== -->
+  <section class="doctors" id="doctors">
+    <h2> Meet Our Certified Doctors</h2>
+
+    <div class="doctor-container">
+
+      <div class="doctor-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Doctor 1" />
+        <h3>Dr. Ayesha Khan</h3>
+        <p>General Physician</p>
+        <span>MBBS, Dow University</span>
+      </div>
+
+      <div class="doctor-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/921/921079.png" alt="Doctor 2" />
+        <h3>Dr. Ali Raza</h3>
+        <p>Cardiologist</p>
+        <span>FCPS (Cardiology), AKUH</span>
+      </div>
+
+      <div class="doctor-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4140/4140058.png" alt="Doctor 3" />
+        <h3>Dr. Sara Malik</h3>
+        <p>Dermatologist</p>
+        <span>MCPS (Dermatology), LUMHS</span>
+      </div>
+
+      <div class="doctor-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/921/921082.png" alt="Doctor 4" />
+        <h3>Dr. Hassan Ahmed</h3>
+        <p>Pediatrician</p>
+        <span>MBBS, NICH Karachi</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== VIDEO CONSULTATION SECTION ===== -->
+<section class="video-consult">
+  <div class="consult-content">
+    <h2> AI Video Consultations</h2>
+    <p>
+      Connect instantly with top doctors through our secure video consultation
+      feature. Discuss your health concerns, receive expert advice, and get
+      prescriptions — all from the comfort of your home.
+    </p>
+    <ul>
+      <li>👩‍⚕️ Real-time doctor-patient interaction</li>
+      <li>🕐 24/7 availability</li>
+      <li>📄 Digital prescriptions instantly</li>
+      <li>🔒 Encrypted & secure video platform</li>
+    </ul>
+  </div>
+
+  <div class="consult-video">
+    <div class="video-frame">
+      <video autoplay loop muted playsinline>
+        <source src="https://video-previews.elements.envatousercontent.com/615dce3c-99e9-42e9-a99e-36b82fd85236/watermarked_preview/watermarked_preview.mp4" type="video/mp4">
+      </video>
+      <div class="doctor-overlay">
+        <img src="https://cdn-icons-png.flaticon.com/512/921/921079.png" alt="Doctor">
+        <span>Dr.Sara Malik</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI CHATBOT CONSULTATION SECTION ===== -->
+<section class="ai-chatbot">
+  <div class="chat-content">
+    <h2>🤖 AI Chatbot Consultations</h2>
+    <p>
+      Meet your personal AI Health Assistant! Our smart chatbot helps you
+      understand symptoms, find possible causes, and connect you to the right doctor.
+    </p>
+    <ul>
+      <li>💬 24/7 instant medical guidance</li>
+      <li>🧠 AI-driven symptom analysis</li>
+      <li>👨‍⚕️ Auto-suggestion for nearby doctors</li>
+      <li>📱 Easy-to-use chat interface for patients</li>
+    </ul>
+  </div>
+
+  <div class="chat-video">
+    <div class="chat-frame">
+      <video autoplay loop muted playsinline>
+        <source src="https://cdn.pixabay.com/vimeo/743311323/ai-chat-14234.mp4?width=640&hash=8b7b1a0ef2cfdcc9f" type="video/mp4">
+      </video>
+      <div class="chat-overlay">
+        <div class="bot-msg">🤖 Hello! How are you feeling today?</div>
+        <div class="user-msg">🙂 I have a headache and slight fever.</div>
+        <div class="bot-msg">💊 It might be flu. Would you like to consult a doctor?</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== ONLINE PHARMACY SECTION ===== -->
+<section class="pharmacy">
+  <div class="pharmacy-content">
+    <h2>💊 Online Pharmacy</h2>
+    <p>
+      Our AI-powered pharmacy system allows patients to purchase medicines online
+      from verified pharmacies — safely, quickly, and from the comfort of their homes.
+      Simply upload your prescription or get doctor-recommended medicines through our platform.
+    </p>
+    <ul>
+      <li>✔ Verified and registered pharmacies</li>
+      <li>✔ Instant medicine availability check</li>
+      <li>✔ Online payment & home delivery system</li>
+      <li>✔ Smart reminders for reordering medicines</li>
+      <li>✔ AI validation for medicine safety and dosage</li>
+    </ul>
+    <button class="order-btn">Order Medicines</button>
+  </div>
+
+  <div class="pharmacy-image">
+    <img src="https://5.imimg.com/data5/SELLER/Default/2021/3/YG/GB/CR/100089489/online-pharmacy-500x500.jpg" alt="Online Pharmacy" />
+  </div>
+</section>
+
+
+
+
+
+
+<!-- ===== CONTACT & FOOTER SECTION ===== -->
+<footer class="contact-footer" id="contact">
+  <div class="contact-container">
+    <div class="contact-info">
+      <h2>📞 Contact Us</h2>
+      <p>We’d love to hear from you! Reach out for support, collaboration, or general inquiries.</p>
+      
+      <ul>
+        <li><strong>📍 Address:</strong> National Incubation Center, Pakistan</li>
+        <li><strong>📧 Email:</strong> info@homedoctor.ai</li>
+        <li><strong>📞 Phone:</strong> +92 300 1234567</li>
+      </ul>
+    </div>
+
+    <div class="contact-form">
+      <h2>Send a Message</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <strong>AI Tele-Medicine & Healthcare Solutions</strong> | Powered by <strong>Department of Information Technology GC University Hyderabad</strong></p>
+  </div>
+</footer>
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById("navLinks");
+    nav.classList.toggle("active");
+  }
+
+
+  // Smooth scroll behavior
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute("href")).scrollIntoView({
+        behavior: "smooth"
+      });
+      document.getElementById("navLinks").classList.remove("active");
+    });
+  });
+</script>
+<script>
+  function toggleNav() {
+    document.getElementById("mainNav").classList.toggle("active");
+  }
+</script>
+
+</body>
+</html>
